@@ -1,0 +1,36 @@
+# ZoAR LLM LoRA fine-tuning (paper Appendix D.4 / E.3 defaults)
+
+mode: llm
+model_name: facebook/opt-125m  # use opt-1.3b / opt-13b for paper reproduction
+dataset: glue
+task: sst2
+
+# LoRA
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.0
+target_modules:
+  - q_proj
+  - v_proj
+
+# ZoAR (Algorithm 1)
+lr: 5.0e-5
+mu: 0.01
+K: 2
+N: 15
+T: 5000
+beta1: 0.9
+beta2: 0.999
+zeta: 1.0e-8
+update_rule: r_adazo
+
+# Training
+batch_size: 16
+max_length: 128
+seed: 42
+log_every: 10
+save_every: 500
+output_dir: outputs/opt_lora_zoar
+
+# Baseline switch (Vanilla ZOO Eq. 2)
+use_vanilla_zoo: false

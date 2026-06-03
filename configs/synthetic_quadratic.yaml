@@ -1,0 +1,24 @@
+# Synthetic benchmark (paper Table / Section 10)
+
+mode: synthetic
+func: quadratic
+dim: 100
+
+# ZoAR
+lr: 0.001
+mu: 0.01
+K: 4
+N: 2
+T: 500
+beta1: 0.9
+beta2: 0.999
+zeta: 1.0e-8
+update_rule: zo_sgd  # paper synthetic uses small lr SGD-style
+
+seed: 42
+device: cpu
+init_scale: 1.0
+log_every: 50
+output: outputs/synthetic_quadratic.json
+
+use_vanilla_zoo: false

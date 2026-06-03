@@ -1,0 +1,16 @@
+# ZoAR core
+torch>=2.0.0
+numpy>=1.24.0
+
+# LLM fine-tuning (optional)
+transformers>=4.36.0
+peft>=0.7.0
+accelerate>=0.25.0
+datasets>=2.14.0
+pandas>=2.0.0
+
+# Config
+pyyaml>=6.0
+
+# Testing
+pytest>=7.4.0
